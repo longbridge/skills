@@ -64,7 +64,7 @@ Run `longbridge <cmd> --help` for current flags and output fields.
 ### `business-segments` — revenue breakdown by business segment
 ### `dividend` — dividend history and distribution details
 ### `valuation` — PE, PB, PS, dividend yield, and peer comparison
-### `industry-valuation` — industry valuation comparison and distribution
+### `industry-valuation` — industry valuation comparison with peers
 ### `operating` — operating reviews and KPIs by report period (HK stocks only)
 ### `corp-action` — corporate actions (splits, rights issues, dividends)
 ### `invest-relation` — subsidiary/parent company relationships

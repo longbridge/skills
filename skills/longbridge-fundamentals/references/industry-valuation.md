@@ -10,8 +10,8 @@ Run `longbridge industry-valuation --help` to verify exact flags. Call concurren
 # Peer comparison matrix
 longbridge industry-valuation TSLA.US --format json
 
-# Percentile distribution in the industry
-longbridge industry-valuation dist TSLA.US --format json
+# Industry percentile rank (PE / PB / PS / dividend yield), daily series
+longbridge valuation-rank TSLA.US --format json
 
 # With explicit currency normalisation (verify flag with --help)
 longbridge industry-valuation TSLA.US --currency USD --format json
@@ -25,14 +25,14 @@ longbridge industry-valuation --help
 ## Workflow
 
 1. **Resolve symbol** to `<CODE>.<MARKET>`. Multiple unrelated sectors → run per symbol.
-2. **Call CLI concurrently**: `industry-valuation <symbol>` + `industry-valuation dist <symbol>`.
+2. **Call CLI concurrently**: `industry-valuation <symbol>` + `valuation-rank <symbol>`.
 3. If `longbridge` is not installed, fall back to MCP.
 4. **In-LLM analysis**:
 
    | Quantity                        | Method                                                                                                                                    |
    | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
    | **Industry premium / discount** | `(target PE − industry median PE) / industry median PE × 100%`                                                                            |
-   | **Percentile rank**             | Position of target in the `dist` distribution; bucket into low (<33rd) / mid (33–67th) / high (>67th pct)                                 |
+   | **Percentile rank**             | Latest point of each `valuation-rank` series: `rank` out of `max_num`; bucket into low (<33rd) / mid (33–67th) / high (>67th pct)                                 |
    | **Multi-metric view**           | Repeat for PB, PS, dividend yield — note when metrics diverge                                                                             |
    | **Cross-currency caveat**       | If peers span markets (USD / HKD / CNY), flag that earnings-based ratios (PE, PB) are comparable but market-cap-based ones may reflect FX |
 
@@ -81,6 +81,6 @@ Industry: {industry_name}  |  Peers in sample: N  |  Currency: {currency}
 | stderr `not logged in`             | 请运行 `longbridge auth login` 登录。                         | 請執行 `longbridge auth login`。/ Run `longbridge auth login`.                                                                         |
 | `industry-valuation` returns empty | "{symbol} 暂无行业估值数据（可能为新上市或行业覆盖不足）。"   | "{symbol} 暫無行業估值數據。" / "{symbol} has no industry valuation data (newly listed or insufficient coverage)."                     |
 | Industry sample < 5 peers          | 注明"同业样本较少，百分位仅供参考"。                          | 注明"同業樣本不足"。/ Caveat: "industry sample sparse; percentile is indicative only."                                                 |
-| `dist` returns empty               | 跳过百分位分析，仅展示对比矩阵。                              | 跳過百分位分析。/ Skip percentile analysis; show matrix only.                                                                          |
+| `valuation-rank` returns empty               | 跳过百分位分析，仅展示对比矩阵。                              | 跳過百分位分析。/ Skip percentile analysis; show matrix only.                                                                          |
 | Cross-currency peers               | 添加汇率差异提示，不对市值类指标做绝对比较。                  | 添加匯率差異提示。/ Flag FX differences; do not compare market-cap metrics absolutely.                                                 |
 | Other stderr                       | 直接显示原始错误，不静默重试。                                | 顯示原始錯誤。/ Surface verbatim — do not retry silently.                                                                              |

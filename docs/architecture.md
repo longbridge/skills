@@ -187,7 +187,7 @@ Each read-tier `SKILL.md` ends with an `## MCP fallback` section that lists the 
 | **Finance calendar** (earnings / dividends / IPOs / macro) | ❌ | ✅ `finance_calendar` |
 | **Short positions** | ❌ | ✅ `short_positions` |
 | **Options volume analysis** | ❌ | ✅ `option_volume / option_volume_daily` |
-| **Valuation history + industry distribution** | ❌ | ✅ `valuation_history` / `industry_valuation_dist` |
+| **Valuation history + industry rank** | ❌ | ✅ `valuation_history` / `valuation_rank` |
 | **Full IS/BS/CF + analyst consensus** | ❌ | ✅ `financial_report` / `forecast_eps` / `consensus` |
 | **Portfolio P&L analysis** | ❌ | ✅ `profit_analysis` / `profit_analysis_detail` |
 | **News + filings + community topics** | ❌ | ✅ `news / filings / topic / topic_detail / topic_replies` |
