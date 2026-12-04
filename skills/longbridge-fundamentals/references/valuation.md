@@ -9,8 +9,7 @@ Run `longbridge --help` to see all available subcommands, then `longbridge <subc
 - Current valuation snapshot + peer comparison
 - Historical valuation series (PE, PB — run `--help` for available indicators and range flags)
 - Daily industry percentile rank for PE / PB / PS (run `--help` for date range flags)
-- Industry median + distribution
-- Industry percentile distribution
+- Industry median (peer comparison)
 - Optional intraday valuation correction (for live mid-day prices — run `--help` for the relevant subcommand)
 
 ```bash
@@ -30,7 +29,7 @@ longbridge <subcommand> TSLA.US --format json   # run --help for available flags
    | Historical PE percentile | prefer the daily valuation-rank series from CLI; fallback: rank current PE against historical valuation series |
    | Historical PB percentile | same                                                                                                           |
    | Industry premium         | `(current PE − industry median PE) / industry median PE`                                                       |
-   | Industry rank            | bucket from industry valuation distribution data                                                               |
+   | Industry rank            | bucket from the latest `valuation-rank` point (`rank` / `max_num`)                                             |
 
    If history is sparse (< 1y) or the industry has fewer than 5 peers, **degrade gracefully** — show snapshot + relative-to-industry only, drop the percentile claim.
 

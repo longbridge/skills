@@ -229,7 +229,7 @@ def main():
             "bs_qf":      ["financial-report", symbol, "--kind", "BS", "--report", "qf"],
             "cf_qf":      ["financial-report", symbol, "--kind", "CF", "--report", "qf"],
             "filings":    ["filing", symbol, "--count", "10"],
-            "ind_val":    ["industry-valuation", "dist", symbol],
+            "ind_val":    ["valuation-rank", symbol],
             "compare":    ["compare", symbol],
             "rating_his": ["institution-rating", symbol, "--history"],
         })
@@ -264,7 +264,7 @@ def main():
 
     if full:
         section(out_dir, "FILINGS (latest 10)", "filings", trim_filings)
-        section(out_dir, "INDUSTRY_VALUATION (percentile dist)", "ind_val")
+        section(out_dir, "VALUATION_RANK (industry percentile)", "ind_val")
         section(out_dir, "PEER_COMPARE", "compare", trim_compare)
         print("===== FULL-MODE RAW FILES =====")
         print(f"BS/CF statements, rating history: {out_dir}" + "/{bs_qf,cf_qf,rating_his}.json")
