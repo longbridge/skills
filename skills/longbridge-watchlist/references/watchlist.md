@@ -14,7 +14,7 @@ Every mutation must run as **two distinct turns**:
 
 ## Routing to the read skill
 
-If the user gives a group **name** (not an id), first call `longbridge watchlist --format json` (handled by `longbridge-watchlist`) to look up `group_id`, then run mutations here.
+If the user gives a group **name** (not an id), first call `longbridge watchlist --format json` (handled by `longbridge-watchlist`) to look up `group_id`, then run mutations here. Over MCP, take the id from `groups[]` in the `watchlist` tool's result; if several groups share the name, ask the user which one.
 
 | User says             | Skill                                     |
 | --------------------- | ----------------------------------------- |

@@ -53,7 +53,7 @@ Each request executes the full flow, producing output in four sections. Each sec
 
 ### Data Collection (Unified Upfront)
 
-1. Retrieve the user's holdings and watchlist (if unauthorized, stop and prompt login)
+1. Retrieve the user's holdings and watchlist (if unauthorized, stop and prompt login). Over MCP, the `watchlist` tool returns at most 150 securities per call: keep calling with `offset: next_offset` while `has_more` is true so the whole watchlist is covered
 2. Following the `data-fetching.md` specification, **fetch all data sources in parallel** (all without `--filter`, fetching market-wide data):
    - Earnings/performance calendar, macroeconomic calendar, dividend/ex-date calendar, market closure/trading calendar, stock split calendar, IPO/new listing calendar
    - **Market trends and opportunity data** (proactively searched via WebSearch, fetched in parallel with the CLI data above)

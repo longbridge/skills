@@ -50,7 +50,7 @@
 
 **Step 2: 加载上下文**
 
-- Longbridge Watchlist API → 用户自选股列表（实时，不本地存储）
+- Longbridge Watchlist API → 用户自选股列表（实时，不本地存储；走 MCP 时 `watchlist` 每次最多返回 150 只，`has_more` 为 true 时用 `offset: next_offset` 继续取，取完再扫描）
 - Longbridge Positions API → 用户持仓（计算关联度权重）
 
 **Step 3: 获取数据**
