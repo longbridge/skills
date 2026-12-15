@@ -80,6 +80,24 @@ different orders.
 The confirmation code is single-use, expires 10 minutes after the preview, and is tied to that exact request — changing any field invalidates it. If the code is rejected or has expired, re-run the preview, show it to the user again and get a fresh confirmation.
 
 
+## Time-condition orders (submit at a set time)
+
+When the user wants an order sent later ("buy 700.HK at 09:30 tomorrow"), do not wait and place it then: add `--delayed-until`. The order is held (status `DelayedNotReported`) and submitted at that time.
+
+```bash
+longbridge order buy 700.HK 100 --price 400 --delayed-until 2026-12-16T09:30:00+08:00
+longbridge order replace <ORDER_ID> --qty 100 --delayed-until 2026-12-17T09:30:00+08:00   # move it
+longbridge order replace <ORDER_ID> --qty 100 --delayed-until clear                       # submit it now
+```
+
+- Pass an RFC3339 time **with the offset of the market the user means** (`+08:00` for Hong Kong, `-05:00` / `-04:00` for New York), or Unix seconds. A time without an offset is refused, so never guess UTC.
+- It must be in the future and at most 90 days ahead.
+- Order types: `LO`, `MO`, `LIT`, `MIT` (and `ELO` for Hong Kong); `LO` / `MO` elsewhere (crypto).
+- `replace` needs `--qty`: pass the order's current quantity to change only the time. `0` keeps the time; `clear` (or `1`) submits it now.
+- The preview shows the time in UTC and on the clock it was written in; show the user the local one. The time is part of the confirmation code.
+- Over MCP, the same parameter is `delayed_until` on `submit_order`, `submit_multileg_order` and `replace_order` (`"clear"` on replace); the dry run adds `delayed_until_exchange_time`.
+
+
 ## Usage
 
 ```bash
