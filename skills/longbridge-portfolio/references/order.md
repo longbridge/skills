@@ -93,10 +93,11 @@ longbridge order replace <ORDER_ID> --qty 100 --price 400 --delayed-until clear 
 - Pass an RFC3339 time **with the offset of the market the user means** (`+08:00` for Hong Kong, `-05:00` / `-04:00` for New York), or Unix seconds. A time without an offset is refused, so never guess UTC.
 - It must be in the future and at most 90 days ahead.
 - Order types: `LO`, `MO`, `LIT`, `MIT` (and `ELO` for Hong Kong); `LO` / `MO` elsewhere (crypto).
-- `replace` with `--delayed-until` needs both `--qty` and `--price`: pass the order's current values (from `order detail`) to change only the time; without `--price` the API rejects it. `0` keeps the time; `clear` (or `1`) submits it now.
+- `replace` with `--delayed-until` needs `--qty` and the order's price flags: `--price` for a limit order, `--trigger-price` for `MIT`, both for `LIT` (a market order needs neither). Pass the current values (from `order detail`) to change only the time; the API rejects the replace otherwise.
+- A held order shows `DelayedNotReported` (`VarietiesNotReported` for `LIT` / `MIT`): it has not reached the exchange yet; do not tell the user it is waiting to fill. `0` keeps the time; `clear` (or `1`) submits it now.
 - Buying power is checked when the order is placed, not when it is submitted: an order the account cannot pay for now is rejected now.
 - The preview shows the time in UTC and on the clock it was written in; show the user the local one. The time is part of the confirmation code.
-- Over MCP, the same parameter is `delayed_until` on `submit_order`, `submit_multileg_order` and `replace_order` (`"clear"` on replace, which also needs `price`); the dry run adds `delayed_until_exchange_time`.
+- Over MCP, the same parameter is `delayed_until` on `submit_order`, `submit_multileg_order` and `replace_order` (`"clear"` on replace, which also needs the order's `price` / `trigger_price`); the dry run adds `delayed_until_exchange_time`.
 
 
 ## Usage
