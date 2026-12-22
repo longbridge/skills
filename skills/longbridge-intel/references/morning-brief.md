@@ -6,7 +6,7 @@ Produces a structured daily morning briefing (晨会纪要) covering overnight m
 
 1. Identify the user's watchlist symbols (ask if not provided; accept up to 10).
 2. Determine today's date and relevant markets (US, HK, CN, SG).
-3. Fetch quotes, today's calendar events, and intraday capital flow.
+3. Fetch quotes, today's calendar events, and intraday capital flow. For `.SG` symbols skip quotes and capital flow (not available via Longbridge Developers) and note that SG quotes are in the Longbridge app.
 4. Check for recent news on each watchlist symbol.
 5. Synthesise into a morning brief (see Output section).
 

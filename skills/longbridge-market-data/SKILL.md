@@ -1,7 +1,7 @@
 ---
 name: longbridge-market-data
 description: |
-  Real-time quotes, K-line charts, order book, trade ticks, intraday capital flow, market sentiment temperature, trading session schedule, security lists, exchange rates, and IPO calendar for HK/US/A-share/SG via Longbridge. Also covers ADR premium and FX carry frameworks.
+  Real-time quotes, K-line charts, order book, trade ticks, intraday capital flow, market sentiment temperature, trading session schedule, security lists, exchange rates, and IPO calendar for HK/US/A-share via Longbridge (Singapore: no real-time quotes, K-lines or order book; reference data, market temperature and security lists work). Also covers ADR premium and FX carry frameworks.
   Triggers: "股价", "行情", "K线", "走势", "盘口", "资金流", "市场温度", "汇率", "IPO", "打新", "隔夜股", "ADR溢价", "外汇套息", "K線", "盤口", "資金流", "市場溫度", "匯率", "ADR溢價", "外匯套息", "现在多少钱", "多少钱", "stock price", "quote", "kline", "chart", "depth", "orderbook", "capital flow", "market sentiment", "exchange rate", "IPO calendar", "security list", "ADR premium", "fx carry", "market open", "trading hours", "开市", "溢价", "NVDA.US", "700.HK", "600519.SH", "股價", "走勢", "開盤", "今天開市"
 license: MIT
 metadata:
@@ -16,7 +16,9 @@ metadata:
 
 # Longbridge Market Data
 
-Real-time and historical market data for HK / US / A-share / Singapore via the Longbridge CLI.
+Real-time and historical market data for HK / US / A-share via the Longbridge CLI.
+
+> Singapore (.SG): real-time quotes, K-lines and order book are not available via Longbridge Developers (API / CLI / MCP); reference data, fundamentals, market temperature, trading sessions and the security list work. For SG quotes, point the user to the Longbridge app or desktop client.
 
 > **Response language**: match the user's input language — English / Simplified Chinese / Traditional Chinese.
 > **RULE: Response language priority**: English is the default when language is ambiguous. If the user input is only a slash command, command name, ticker / symbol, or contains no natural-language language signal, you MUST respond in English. Do not infer Chinese from trigger keywords, skill metadata, or examples.

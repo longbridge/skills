@@ -26,7 +26,7 @@ Every `SKILL.md` writes the same semantic concept into multiple language flavour
 
 ```yaml
 description: |
-  Real-time quotes, static reference, and valuation indices for stocks listed in HK / US / A-share / Singapore via Longbridge Securities. ... Triggers: "现在多少钱", "股价", "涨跌幅", "成交量", "市值", "市盈率", "PE", "PB", "换手率", "行业", "現在多少", "股價", "成交量", "市值", "市盈率", "stock price", "current price", "quote", "market cap", "PE ratio", "valuation", "NVDA price", "AAPL quote", "茅台市值", "腾讯股价", "700.HK", "600519.SH".
+  Real-time quotes, static reference, and valuation indices for stocks listed in HK / US / A-share via Longbridge Securities. ... Triggers: "现在多少钱", "股价", "涨跌幅", "成交量", "市值", "市盈率", "PE", "PB", "换手率", "行业", "現在多少", "股價", "成交量", "市值", "市盈率", "stock price", "current price", "quote", "market cap", "PE ratio", "valuation", "NVDA price", "AAPL quote", "茅台市值", "腾讯股价", "700.HK", "600519.SH".
 ```
 
 At startup, the agent only loads frontmatter (~100 tokens / skill — this is step 1 of [progressive disclosure](https://agentskills.io/specification#progressive-disclosure)). The LLM pattern-matches the user's prompt against these triggers — Simplified, Traditional, English, or ticker examples can each independently fire the skill.
