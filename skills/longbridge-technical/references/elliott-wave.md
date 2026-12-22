@@ -133,10 +133,7 @@ already. **Index codes are not valid symbols on Longbridge** — use tracking ET
 
 **SGX**
 
-| Signal              | How to get                                                     | Web Search fallback         |
-| ------------------- | -------------------------------------------------------------- | --------------------------- |
-| STI trend           | CLI coverage may be limited — try a proxy first, expect errors | "Straits Times Index today" |
-| Stock-specific news | `longbridge news` for the target symbol                        | "[company] SGX news"        |
+Not supported: Singapore K-lines are not available via Longbridge Developers (API / CLI / MCP), so no wave count can be drawn for `.SG` symbols or the STI. Tell the user so and point them to the Longbridge app or desktop client; do not build an analysis from a proxy or from failed `kline` calls.
 
 If a data item is unavailable from both CLI and Web Search, note "数据不可用 / Data unavailable" for that item only. Do not skip the whole module.
 
