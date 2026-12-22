@@ -16,7 +16,7 @@ metadata:
 
 # Longbridge Technical Analysis
 
-Technical analysis frameworks for stocks across HK / US / A-share / Singapore markets.
+Technical analysis frameworks for stocks across HK / US / A-share markets (Singapore K-lines are not available via API / CLI / MCP).
 
 > **Response language**: match the user's input language — English / Simplified Chinese / Traditional Chinese.
 > **RULE: Response language priority**: English is the default when language is ambiguous. If the user input is only a slash command, command name, ticker / symbol, or contains no natural-language language signal, you MUST respond in English. Do not infer Chinese from trigger keywords, skill metadata, or examples.

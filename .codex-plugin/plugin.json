@@ -2,7 +2,7 @@
   "id": "longbridge",
   "name": "longbridge",
   "version": "2.0.0",
-  "description": "Agent skills for Longbridge Securities: quotes, charts, fundamentals, valuation, portfolio, news, and market research across HK, US, A-share, and Singapore markets.",
+  "description": "Agent skills for Longbridge Securities: quotes, charts, fundamentals, valuation, portfolio, news, and market research across HK, US, and A-share markets.",
   "author": {
     "name": "Longbridge",
     "url": "https://longbridge.com"
@@ -27,7 +27,7 @@
   "interface": {
     "displayName": "Longbridge",
     "shortDescription": "Market data and portfolio workflows for Longbridge Securities.",
-    "longDescription": "Longbridge bundles 13 skills for live quotes, K-line charts, options, warrants, fundamentals, research, portfolio and account data, watchlists, news, filings, market intelligence, earnings analysis, quantitative strategies, and value investing across HK, US, A-share, and Singapore markets. It supports Simplified Chinese, Traditional Chinese, and English.",
+    "longDescription": "Longbridge bundles 13 skills for live quotes, K-line charts, options, warrants, fundamentals, research, portfolio and account data, watchlists, news, filings, market intelligence, earnings analysis, quantitative strategies, and value investing across HK, US, and A-share markets. It supports Simplified Chinese, Traditional Chinese, and English.",
     "developerName": "Longbridge",
     "category": "Finance",
     "capabilities": [

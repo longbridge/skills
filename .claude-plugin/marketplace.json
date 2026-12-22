@@ -5,7 +5,7 @@
     "url": "https://github.com/longbridge"
   },
   "metadata": {
-    "description": "Agent Skills for Longbridge securities — 13 consolidated skills covering market data, technical analysis, derivatives, fundamentals, research, portfolio, quant strategies, watchlist, content, market intelligence, earnings, and value investing. HK / US / A-share (SH/SZ) / Singapore markets. Trilingual (Simplified Chinese, Traditional Chinese, English).",
+    "description": "Agent Skills for Longbridge securities — 13 consolidated skills covering market data, technical analysis, derivatives, fundamentals, research, portfolio, quant strategies, watchlist, content, market intelligence, earnings, and value investing. HK / US / A-share (SH/SZ) markets. Trilingual (Simplified Chinese, Traditional Chinese, English).",
     "version": "2.0.0"
   },
   "plugins": [
