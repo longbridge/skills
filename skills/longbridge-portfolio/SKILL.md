@@ -103,6 +103,8 @@ show the preview to the user, and only after they explicitly confirm, run the
 command the preview printed — verbatim. Over MCP, follow the `next_step` the
 dry-run response returns. See [references/order.md](references/order.md).
 
+To send an order at a later time, use `--delayed-until` (a time-condition order, up to 90 days ahead) instead of waiting: see [references/order.md](references/order.md#time-condition-orders-submit-at-a-set-time).
+
 ## Frameworks
 
 ### Portfolio Diagnosis
