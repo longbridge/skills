@@ -67,8 +67,8 @@ Run `longbridge <cmd> --help` for current flags and output fields.
 ### `profit-analysis` — profit and loss analysis
 ### `statement` — download and export account statements (daily/monthly)
 ### `bank-cards` — list bank cards for the current account
-### `withdrawals` — withdrawal history 🔐
-### `deposits` — deposit history 🔐
+### `withdrawals` — withdrawal history; `withdrawals detail <ID>` for one record's note, progress and expected arrival 🔐
+### `deposits` — deposit history; `deposits detail <ID>` for why one deposit was rejected or is held 🔐
 ### `order` — list, detail, buy, sell, cancel, replace orders 🔐 ⚠️ mutating
 ### `dca` — recurring investment: list, create, update, pause, resume, stop 🔐 ⚠️ mutating
 

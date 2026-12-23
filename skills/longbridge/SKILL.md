@@ -80,7 +80,9 @@ longbridge assets                   # full asset overview: cash, buying power, m
 longbridge statement --help         # check subcommands for statement export options
 longbridge bank-cards               # bank cards linked to the account
 longbridge withdrawals              # withdrawal history
+longbridge withdrawals detail <ID>  # one withdrawal: Longbridge's note, progress, expected arrival
 longbridge deposits                 # deposit history
+longbridge deposits detail <ID>     # one deposit: why it was rejected or is held
 
 # Institutional investors (SEC 13F)
 longbridge investors                # top active fund managers by AUM
